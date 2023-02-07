@@ -2,9 +2,10 @@
 
 ## Declarations and Access Controls
 Creating a variable is also referred to as declaring a variable. To create a variable in Java, you must specify its data type and name.
-`int number = 25 // Integer type variable 
- String str = "Chirag" // String type Variable
-`
+```
+int number = 25 // Integer type variable 
+String str = "Chirag" // String type Variable
+```
 #### Identifiers Declaration:
 Identifiers in Java can begin with a letter, an underscore, or a currency character. Other types of naming are not allowed. They can be of any length. Only in the case of JavaBeans methods, they must be named using CamelCase.In Java, we have variables, methods, classes, packages, and interfaces as identifiers.
 
@@ -24,13 +25,13 @@ Here, unlike local variables, we don’t need to assign initial values.
 It can be defined as public, private, and protected.
 It can be defined as a final.
 It cannot be defined as abstract and static
-`
+```
 class Page {  
 public String pageName;  
 // instance variable with public access  
 private int pageNumber;  
 }
-`
+```
 #### Access Modifiers
 
 The access modifiers in Java specifies the accessibility or scope of a field, method, constructor, or class. We can change the access level of fields, constructors, methods, and class by applying the access modifier on it.
