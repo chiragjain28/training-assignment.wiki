@@ -10,13 +10,13 @@ Identifiers in Java can begin with a letter, an underscore, or a currency charac
 
 **Local Variables:**
 The scope of local variables will be only within the given method or class. These variables should be initialized during declaration. Access modifiers cannot be applied to local variables.
-'''
+```
 public static void main(String[] args)
 {    
   String helloMessage = “Hello, World!”;    
   System.out.println(helloMessage);
 }
-'''
+```
 **Instance Variables:**
 Instance variables are values that can be defined inside the class but outside the methods and begin to live when the class is defined.
 
