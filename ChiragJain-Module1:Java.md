@@ -99,9 +99,213 @@ Interface fields are public, static and final by default, and the methods are pu
 ### Declare Class Members
 
 * A class members are the variables and methods defined inside the class.
-* A class can have any number of methods and variables.
-* A class is useful for organizing the code and implementing OOP Concepts.
 * Generally, there are two types of class members:
-* Data members
-* Member functions
+* * Data members
+* * Member functions
+```
+public class Bicycle {
+        
+    private int cadence;  // instance Variable 
+    private int gear;    
+    private int speed;
+    private int id;
+    private static int numberOfBicycles = 0; // static Variable
+        
+    public Bicycle(int startCadence, int startSpeed, int startGear){  // Constructor 
+        gear = startGear;
+        cadence = startCadence;
+        speed = startSpeed;
+        id = ++numberOfBicycles;
+    }
+
+    // new method to return the ID instance variable
+    public int getID() {  // Member function
+        return id;
+    }
+}
+```
+When a number of objects are created from the same class blueprint, they each have their own distinct copies of instance variables. In the case of the Bicycle class, the instance variables are cadence, gear, and speed. Each Bicycle object has its own values for these variables, stored in different memory locations.
+Sometimes, you want to have variables that are common to all objects. This is accomplished with the static modifier. Fields that have the static modifier in their declaration are called static fields or class variables. They are associated with the class, rather than with any object.
+
+Static methods, which have the static modifier in their declarations, should be invoked with the class name, without the need for creating an instance of the class, as in
+
+ClassName.methodName(args)
+
+## Constructors, Deconstructors
+
+**Constructors**
+A constructor is a block of codes similar to the method. It is called when an instance of the class is created. At the time of calling the constructor, memory for the object is allocated in the memory. It is a special type of method which is used to initialize the object. Every time an object is created using the new() keyword, at least one constructor is called.
+
+Need of Constructor
+Think of a Box. If we talk about a box class then it will have some class variables (say length, breadth, and height). But when it comes to creating its object(i.e Box will now exist in the computer’s memory), then can a box be there with no value defined for its dimensions? The answer is No. 
+So constructors are used to assign values to the class variables at the time of object creation, either explicitly done by the programmer or by Java itself (default constructor)
+When Constructor is called? 
+Each time an object is created using a new() keyword, at least one constructor (it could be the default constructor) is invoked to assign initial values to the data members of the same class. 
+Rules for writing constructors are as follows:
+The constructor(s) of a class must have the same name as the class name in which it resides.
+A constructor in Java can not be abstract, final, static, or Synchronized.
+Access modifiers can be used in constructor declaration to control its access i.e which other class can call the constructor.
+Types of Constructors in Java
+* No-argument constructor
+* Parameterized Constructor
+* Default Constructor
+
+```
+class Geek
+{   
+  // A Constructor
+  Geek() {
+  }
+}
+```
+
+**Destructor**
+In Java, when we create an object of the class it occupies some space in the memory (heap). If we do not delete these objects, it remains in the memory and occupies unnecessary space that is not upright from the aspect of programming. To resolve this problem, we use the destructor.
+The destructor is the opposite of the constructor. The constructor is used to initialize objects while the destructor is used to delete or destroy the object that releases the resource occupied by the object.
+
+## Initialization Blocks
+Initialization Block
+In order to perform any operations while assigning values to an instance data member, an initializer block is used. In simpler terms, the initializer block is used to declare/initialize the common part of various constructors of a class. It runs every time whenever the object is created. The initializer block contains the code that is always executed whenever an instance is created and it runs each time when an object of the class is created. As we know constructor's first statement is super() but it's second statement is initialization block itself. It is automatically placed into the constructor. eg.
+```
+class Human
+{  
+    int man ;
+    Human()   //constructor
+    {
+      System.out.println("speed is "+age);
+    }             
+    {
+       man =100;   //instance block
+    }       
+    public static void main(String args[])
+    {  
+       Human b1=new Human ();  
+       Human b2=new Human();  
+    }      
+}  
+```
+
+## Array 
+Java array is an object which contains elements of a similar data type. Additionally, The elements of an array are stored in a contiguous memory location. It is a data structure where we store similar elements. We can store only a fixed set of elements in a Java array.
+Array in Java is index-based, the first element of the array is stored at the 0th index, 2nd element is stored on 1st index and so on.
+Unlike C/C++, we can get the length of the array using the length member. In C/C++, we need to use the sizeof operator.
+In Java, array is an object of a dynamically generated class. Java array inherits the Object class, and implements the Serializable as well as Cloneable interfaces. We can store primitive values or objects in an array in Java. Like C/C++, we can also create single dimensional or multidimensional arrays in Java.
+```
+int[] intArray = new int[20];
+```
+
+## Enum
+An enum is a special "class" that represents a group of constants (unchangeable variables, like final variables).
+To create an enum, use the enum keyword (instead of class or interface), and separate the constants with a comma. Note that they should be in uppercase letters:
+```
+enum Level {
+  LOW,
+  MEDIUM,
+  HIGH
+}
+
+public class Main {
+  public static void main(String[] args) {
+    Level myVar = Level.MEDIUM;
+
+    switch(myVar) {
+      case LOW:
+        System.out.println("Low level");
+        break;
+      case MEDIUM:
+         System.out.println("Medium level");
+        break;
+      case HIGH:
+        System.out.println("High level");
+        break;
+    }
+  }
+}
+```
+
+## Naming Conventions 
+Classes and Interfaces
+• The first letter of each internal word capitalized. Interfaces names should also be capitalized just like class names.
+• Use whole words and must avoid acronyms and abbreviations.
+
+Variables
+Variable names should be short yet meaningful.  should not start with underscore _ or dollar sign $ characters, even though both are  Serializable 
+
+Methods
+Method name should be in Lower camel case, also known as dromedary case.
+e.g. -
+•	compareToIgnoreCase(String str)
+•	copyValueOf(char[] data)
+Final variables are written in uppercase.
+Java reference type names-
+The standard Java naming convention demands that all reference types be written in [PascalCase](https://www.theserverside.com/definition/Pascal-case), also known as upper camel case.
+•	ServerErrorException
+•	RuntimeType
+
+# Object Oriented Programming 
+
+## Encapsulation
+Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule which is mixed of several medicines.
+We can create a fully encapsulated class in Java by making all the data members of the class private. Now we can use setter and getter methods to set and get the data in it.
+The Java Bean class is the example of a fully encapsulated class.
+Advantage of Encapsulation in Java
+By providing only a setter or getter method, you can make the class read-only or write-only
+It is a way to achieve data hiding in Java 
+```
+/A Java class which is a fully encapsulated class.  
+//It has a private data member and getter and setter methods.  
+package com.javatpoint;  
+public class Student
+{  
+  //private data member  
+  private String name;  
+  //getter method for name  
+  public String getName(){  
+     return name;  
+  }  
+  //setter method for name  
+  public void setName(String name)
+  {  
+     this.name=name  
+  }  
+}  
+```
+## Inheritance
+Inheritance in Java is a mechanism in which one object acquires all the properties and behaviors of a parent object. It is an important part of 
+ OOPs (Object Oriented programming system).
+The idea behind inheritance in Java is that you can create new classes that are built upon existing classes. When you inherit from an existing class, you can reuse methods and fields of the parent class. Moreover, you can add new methods and fields in your current class also.
+Inheritance represents the IS-A relationship which is also known as a parent-child relationship.
+
+```
+class Employee
+{  
+ float salary=40000;  
+}  
+class Programmer extends Employee
+{  
+ int bonus=10000;  
+ public static void main(String args[])
+ {  
+   Programmer p=new Programmer();  
+   System.out.println("Programmer salary is:"+p.salary);  
+   System.out.println("Bonus of Programmer is:"+p.bonus);  
+ }  
+} 
+```
+Programmer IS-A Employee.
+**Types of inheritance in java**
+
+On the basis of class, there can be three types of inheritance in java: single, multilevel and hierarchical.
+In java programming, multiple and hybrid inheritance is supported through interface only. We will learn about interfaces later.
+
+![image](https://user-images.githubusercontent.com/103531814/217254163-85064fcf-6640-4537-99bb-91abaadc15a3.png)
+![image](https://user-images.githubusercontent.com/103531814/217254205-df045255-0176-4cfe-81fd-8227c89d2650.png)
+
+## Polymorphism
+Polymorphism in Java is a concept by which we can perform a single action in different ways. Polymorphism is derived from 2 Greek words: poly and morphs. The word "poly" means many and "morphs" means forms. So polymorphism means many forms.
+There are two types of polymorphism in Java: compile-time polymorphism and runtime polymorphism. We can perform polymorphism in java by method overloading and method overriding.
+
+## Overriding/Overloading
+
+
 
