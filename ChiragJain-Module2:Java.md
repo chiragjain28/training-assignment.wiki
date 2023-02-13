@@ -651,3 +651,138 @@ The chained exception methods added to Throwable are getCause( ) and initCause( 
 These methods are shown in Table 10-3 and are repeated here for the sake of discussion.
 Throwable getCause( ) Throwable initCause(Throwable causeExc)
 The getCause( ) method returns the exception that underlies the current exception. If there is no underlying exception, null is returned. The initCause( ) method associates causeExc with the invoking exception and returns a reference to the exception.
+
+## Strings
+
+### String Constructors, StringBuilder and StringBuffer.
+
+To create a String initialized by an array of characters, use the constructor shown here: String(char chars[ ])
+The contents of the array are copied whenever you create a String object from an array. If you modify the contents of the array after you have created the string, the String will be unchanged.
+### Special String Operations
+These operations include the automatic creation of new String instances from string literals, concatenation of multiple String objects by use of the + operator, and the conversion of other data types to a string representation. There are explicit methods available to perform all of these functions, but Java does them automatically as a convenience for the programmer and to add clarity.
+
+String Concatenation: In general, Java does not allow operators to be applied to String objects. The one exception to this rule is the + operator, which concatenates two strings, producing a String object as the result.
+When Java converts data into its string representation during concatenation, it does so by calling one of the overloaded versions of the string conversion method valueOf( ) defined by String. valueOf() is overloaded for all the simple types and for type Object. For the simple types, valueOf() returns a string that contains the human-readable equivalent of the value with which it is called.
+
+### Character Extraction
+charAt() : To extract a single character from a String, you can refer directly to an individual character via the charAt() method. It has this general form: char charAt(int where)
+getChars() : If you need to extract more than one character at a time, you can use the getChars( ) method. It has this general form:
+void getChars(int sourceStart, int sourceEnd, char target[ ], int targetStart)
+toCharArray( ) : If you want to convert all the characters in a String object into a character array, the easiest way is to call toCharArray( ). It returns an array of characters for the entire string. It has this general form:
+```
+char[ ] toCharArray( )
+```
+
+### String Comparison
+To compare two strings for equality, use equals( ). It has this general form: boolean equals(Object str)
+To perform a comparison that ignores case differences, call equalsIgnoreCase( ). When it compares two strings, it considers A-Z to be the same as a-z. It has this general form:
+```
+boolean equalsIgnoreCase(String str)
+```
+
+The regionMatches( ) method compares a specific region inside a string with another specific region in another string. There is an overloaded form that allows you to ignore case in such comparisons. Here are the general forms for these two methods:
+```
+boolean regionMatches(int startIndex, String str2, int str2StartIndex, int numChars)
+boolean regionMatches(boolean ignoreCase, int startIndex, String str2, int str2StartIndex, int numChars)
+```
+For both versions, startIndex specifies the index at which the region begins within the invoking String object. The String being compared is specified by str2. The index at which the comparison will start within str2 is specified by str2StartIndex. The length of the substring being compared is passed in numChars. In the second version, if ignoreCase is true, the case of the characters is ignored. Otherwise, case is significant.
+
+The startsWith() method determines whether a given String begins with a specified string. Conversely, endsWith() determines whether the String in question ends with a specified string. They have the following general forms:
+
+```
+boolean startsWith(String str)
+boolean endsWith(String str)
+```
+int compareTo(String str) :- returns - Less than zero if the invoking string is less than str.
+Greater than zero if the invoking string is greater than str.
+Zero if the two strings are equal.
+indexOf() Searches for the first occurrence of a character or substring.
+lastIndexOf() Searches for the last occurrence of a character or substring.
+substring() :- You can extract a substring using substring( ). It has two forms.
+```
+String substring(int startIndex)
+String substring(int startIndex, int endIndex)
+```
+
+replace( ) : The replace( ) method has two forms. The first replaces all occurrences of one character in the invoking string with another character
+String replace(char original, char replacement)
+The second form of replace( ) replaces one character sequence with another. It has this general form:
+
+```
+String replace(CharSequence original, CharSequence replacement)
+```
+
+trim() : The trim( ) method returns a copy of the invoking string from which any leading and trailing whitespace has been removed.
+To change char cases use String toLowerCase() and String toUpperCase()
+
+
+### equals() Versus ==
+It is important to understand that the equals() method and the == operator perform two different operations. As just explained, the equals() method compares the characters inside a String object. The == operator compares two object references to see whether they refer to the same instance.
+
+### StringBuffer
+StringBuffer is a peer class of String that provides much of the functionality of strings. As you know, String represents fixed-length, immutable character sequences. In contrast, StringBuffer represents growable and writeable character sequences. StringBuffer may have characters and substrings inserted in the middle or appended to the end. StringBuffer will automatically grow to make room for such additions and often has more characters preallocated than are actually needed, to allow room for growth. Java uses both classes heavily, but many programmers deal only with String and let Java manipulate StringBuffers behind the scenes by using the overloaded + operator.
+StringBuffer defines these four constructors:
+
+StringBuffer( )
+StringBuffer(int size)
+StringBuffer(String str)
+StringBuffer(CharSequence chars)
+
+length() vs capacity()
+```
+//StringBuffer length vs. capacity.
+class StringBufferDemo {
+public static void main(String args[]) {
+StringBuffer sb = new StringBuffer("Hello");
+System.out.println("buffer = " + sb);
+System.out.println("length = " + sb.length());
+System.out.println("capacity = " + sb.capacity());
+}
+}
+```
+Here is the output of this program, which shows how StringBuffer reserves extra space for additional manipulations:
+
+```
+buffer = Hello
+length = 5
+capacity = 21
+```
+
+Since sb is initialized with the string “Hello” when it is created, its length is 5. Its capacity is 21 because room for 16 additional characters is automatically added.
+
+To set the length of the buffer within a StringBuffer object, use setLength( ). Its general form is void setLength(int len)
+The value of a single character can be obtained from a StringBuffer via the charAt( ) method. You can set the value of a character within a StringBuffer using setCharAt( ). Their general forms are shown here:
+```
+char charAt(int where)
+void setCharAt(int where, char ch)
+```
+
+The append( ) method concatenates the string representation of any other type of data to the end of the invoking StringBuffer object. It has several overloaded versions. Here are a few of its forms:
+```
+StringBuffer append(String str)
+StringBuffer append(int num)
+StringBuffer append(Object obj)
+```
+Here, index specifies the index at which point the string will be inserted into the invoking StringBuffer object.
+
+```
+The following sample program inserts “like” between “I” and “Java”:
+// Demonstrate insert().
+class insertDemo {
+public static void main(String args[]) {
+StringBuffer sb = new StringBuffer("I Java!");
+sb.insert(2, "like ");
+System.out.println(sb);
+}
+}
+```
+
+reverse() : You can reverse the characters within a StringBuffer object using reverse( ), shown here: StringBuffer reverse()
+StringBuilder
+It is identical to StringBuffer except for one important difference: it is not synchronized, which means that it is not thread-safe. The advantage of StringBuilder is faster performance. However, in cases in which you are using multithreading, you must use StringBuffer rather than StringBuilder.
+contructores :-
+
+StringBuilder(): Constructs a string builder with no characters in it and an initial capacity of 16 characters.
+StringBuilder(int capacity): Constructs a string builder with no characters in it and an initial capacity specified by the capacity argument.
+StringBuilder(CharSequence seq): Constructs a string builder that contains the same characters as the specified CharSequence.
+StringBuilder(String str): Constructs a string builder initialized to the contents of the specified string.
