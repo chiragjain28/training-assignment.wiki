@@ -306,6 +306,33 @@ Polymorphism in Java is a concept by which we can perform a single action in dif
 There are two types of polymorphism in Java: compile-time polymorphism and runtime polymorphism. We can perform polymorphism in java by method overloading and method overriding.
 
 ## Overriding/Overloading
-
-
+In Java, Polymorphism is mainly divided into two types:
+Compile-time Polymorphism
+This type of polymorphism is achieved by method overloading.
+Method overloading is a feature that allows a class to have more than one method having the same name, if their argument lists are different.
+These methods are said to be overloaded and differentiated by the compiler by the number of parameters in the list and their types.
+```
+class Addition{
+  void add(int a, int b){
+    System.out.println(a+b);
+  }
+  void add(int a, int b, int c){
+    System.out.println(a+b+c);
+  }
+```
+Runtime Polymorphism
+This type of polymorphism is achieved by method overriding.
+Method overriding is a feature that allows a subclass or child class to provide a specific implementation of a method that is already provided by one of its super-classes or parent classes.
+```
+class Student{
+  void display(){
+    System.out.println("I am a student1");
+  }
+}
+class Person extends Student{
+  void display(){
+    System.out.println("I am a student2");
+  }
+}
+```
 
