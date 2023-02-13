@@ -441,7 +441,7 @@ do
 ```
    
 **Continue/Break**
-As the name suggests, the [break statement](https://www.javatpoint.com/java-break) is used to break the current flow of the program and transfer the control to the next statement outside a loop or switch statement. However, it breaks only the inner loop in the case of the nested loop.
+As the name suggests, the break statement  is used to break the current flow of the program and transfer the control to the next statement outside a loop or switch statement. However, it breaks only the inner loop in the case of the nested loop.
 
 ```
 for(int i = 0; i<= 10; i++) {  
@@ -451,7 +451,7 @@ for(int i = 0; i<= 10; i++) {
 }  
 }  
 ```
-Unlike break statement, the [continue statement](https://www.javatpoint.com/java-continue) doesn't break the loop, whereas, it skips the specific part of the loop and jumps to the next iteration of the loop immediately.
+Unlike break statement, the continue statement  doesn't break the loop, whereas, it skips the specific part of the loop and jumps to the next iteration of the loop immediately.
 
 ```
 for (int j = i; j<=5; j++) {    
@@ -491,3 +491,163 @@ public class Tester { public static void main(String args[]) {
 }
 }
 ```
+## Exceptions
+
+Although the default exception handler provided by the Java run-time system is useful for debugging, you will usually want to handle an exception yourself. Doing so provides two benefits. First, it allows you to fix the error. Second, it prevents the program from automatically terminating. Most users would be confused (to say the least) if your program stopped running and printed a stack trace whenever an error occurred! Fortunately, it is quite easy to prevent this.
+
+### Using Try-Catch and Try-with-Resource
+To guard against and handle a run-time error, simply enclose the code that you want to monitor inside a try block. Immediately following the try block, include a catch clause that specifies the exception type that you wish to catch.
+
+```
+class Exc2 {
+public static void main(String args[]) {
+int d, a;
+try { // monitor a block of code.
+d = 0;
+a = 42 / d;
+System.out.println("This will not be printed.");
+} catch (ArithmeticException e) { // catch divide-by-zero error
+System.out.println("Division by zero.");
+}
+System.out.println("After catch statement.");
+}
+}
+```
+This program generates the following output:
+Division by zero.
+After catch statement.
+
+The goal of most well-constructed catch clauses should be to resolve the exceptional condition and then continue on as if the error had never happened.
+Throwable overrides the toString() method (defined by Object) so that it returns a string containing a description of the exception. You can display this description in a println( ) statement by simply passing the exception as an argument. For example, the catch block in the preceding program can be rewritten like this:
+```
+catch (ArithmeticException e) {
+System.out.println("Exception: " + e);
+a = 0; // set a to zero and continue
+}
+```
+output :
+
+Exception: java.lang.ArithmeticException: // by zero
+
+In some cases, more than one exception could be raised by a single piece of code. To handle this type of situation, you can specify two or more catch clauses, each catching a different type of exception.
+
+### throw
+it is possible for your program to throw an exception explicitly, using the throw statement. The general form of throw is shown here:
+
+```
+throw ThrowableInstance;
+```
+
+Here, ThrowableInstance must be an object of type Throwable or a subclass of Throwable. Primitive types, such as int or char, as well as non-Throwable classes, such as String and Object, cannot be used as exceptions.
+
+There are two ways you can obtain a Throwable object:
+using a parameter in a catch clause.
+or creating one with the new operator.
+
+The flow of execution stops immediately after the throw statement; any subsequent statements are not executed. The nearest enclosing try block is inspected to see if it has a catch statement that matches the type of exception. If it does find a match, control is transferred to that statement. If not, then the next enclosing try statement is inspected, and so on. If no matching catch is found, then the default exception handler halts the program and prints the stack trace.
+
+```
+// Demonstrate throw.
+class ThrowDemo {
+static void demoproc() {
+try {
+throw new NullPointerException("demo");
+} catch(NullPointerException e) {
+System.out.println("Caught inside demoproc.");
+throw e; // rethrow the exception
+}
+}
+public static void main(String args[]) {
+try {
+demoproc();
+} catch(NullPointerException e) {
+System.out.println("Recaught: " + e);
+}
+}
+}
+```
+output:
+
+Caught inside demoproc.
+Recaught: java.lang.NullPointerException: demo
+
+The program also illustrates how to create one of Java’s standard exception objects. Pay close attention to this line:
+```
+throw new NullPointerException("demo");
+```
+
+### throws
+
+If a method is capable of causing an exception that it does not handle, it must specify this behavior so that callers of the method can guard themselves against that exception. You do this by including a throws clause in the method’s declaration.
+Athrows clause lists the types of exceptions that a method might throw. This is necessary for all exceptions, except those of type Error or RuntimeException, or any of their subclasses. All other exceptions that a method can throw must be declared in the throws clause. If they are not, a compile-time error will result. This is the general form of a method declaration that includes a throws clause:
+```
+type method-name(parameter-list) throws exception-list
+{
+// body of method
+}
+
+### Finally
+When exceptions are thrown, execution in a method takes a rather abrupt, nonlinear path that alters the normal flow through the method. Depending upon how the method is coded, it is even possible for an exception to cause the method to return prematurely. This could be a problem in some methods. For example, if a method opens a file upon entry and closes it upon exit, then you will not want the code that closes the file to be bypassed by the exception-handling mechanism. The finally keyword is designed to address this contingency.
+
+finally creates a block of code that will be executed after a try/catch block has completed and before the code following the try/catch block. The finally block will execute whether or not an exception is thrown. If an exception is thrown, the finally block will execute even if no catch statement matches the exception.
+This can be useful for closing file handles and freeing up any other resources that might have been allocated at the beginning of a method with the intent of disposing of them before returning.
+The finally clause is optional. However, each try statement requires at least one catch or a finally clause.
+If the try statement executes normally, without error. then also the finally block is executed.
+
+### Exception Hierarchy
+download
+
+### Creating a custom Exception
+Exception defines four constructors.
+
+Exception()
+Exception(String msg) The first form creates an exception that has no description. The second form lets you specify a description of the exception.
+Although specifying a description when an exception is created is often useful, sometimes it is better to override toString( ). Here’s why: The version of toString( ) defined by Throwable (and inherited by Exception) first displays the name of the exception followed by a colon, which is then followed by your description.
+The following example declares a new subclass of Exception and then uses that subclass to signal an error condition in a method. It overrides the toString( ) method, allowing a carefully tailored description of the exception to be displayed.
+```
+// This program creates a custom exception type.
+class MyException extends Exception {
+private int detail;
+MyException(int a) {
+detail = a;
+}
+public String toString() {
+return "MyException[" + detail + "]";
+}
+}
+class ExceptionDemo {
+static void compute(int a) throws MyException {
+System.out.println("Called compute(" + a + ")");
+if(a > 10)
+throw new MyException(a);
+System.out.println("Normal exit");
+}
+public static void main(String args[]) {
+try {
+compute(1);
+compute(20);
+} catch (MyException e) {
+System.out.println("Caught " + e);
+}
+}
+}
+```
+```
+Output :
+
+Called compute(1)
+Normal exit
+Called compute(20)
+Caught MyException[20]
+```
+
+### Chained Exceptions:
+The chained exception feature allows you to associate another exception with an exception. This second exception describes the cause of the first exception. For example, imagine a situation in which a method throws an ArithmeticException because of an attempt to divide by zero. However, the actual cause of the problem was that an I/O error occurred, which caused the divisor to be set improperly.
+
+To allow chained exceptions, two constructors and two methods were added to Throwable. The constructors are shown here:
+Throwable(Throwable causeExc)
+Throwable(String msg, Throwable causeExc)
+The chained exception methods added to Throwable are getCause( ) and initCause( ).
+These methods are shown in Table 10-3 and are repeated here for the sake of discussion.
+Throwable getCause( ) Throwable initCause(Throwable causeExc)
+The getCause( ) method returns the exception that underlies the current exception. If there is no underlying exception, null is returned. The initCause( ) method associates causeExc with the invoking exception and returns a reference to the exception.
