@@ -632,9 +632,8 @@ System.out.println("Caught " + e);
 }
 }
 ```
-```
 Output :
-
+```
 Called compute(1)
 Normal exit
 Called compute(20)
