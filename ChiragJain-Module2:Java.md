@@ -1194,7 +1194,7 @@ public class FileDemo {
 
 **Class Hierarchy of various File IO classes.**
 
-** InputStream **- Java application uses an input stream to read data from a source; it may be a file, an array, peripheral device or socket. InputStream
+** InputStream ** - Java application uses an input stream to read data from a source; it may be a file, an array, peripheral device or socket. InputStream
 class is an abstract class. It is the superclass of all classes representing an input stream of bytes.
  
 ![image](https://user-images.githubusercontent.com/103531814/218637206-99cb8fde-df0d-48ce-a3c2-0e869cc361bc.png)
