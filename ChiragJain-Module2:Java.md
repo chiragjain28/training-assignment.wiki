@@ -950,26 +950,26 @@ Collections classes.
 The Collection in Java is a framework that provides an architecture to store and manipulate the group of objects.
 Java Collections can achieve all the operations that you perform on a data such as searching, sorting, insertion, manipulation, and deletion.
 The java.util package contains all the classes and interfaces for the Collection framework. There are different Methods are used in the Collection framework. 
-add() method is used to insert the specified element into the specified collection.
-addAll() method is used to insert the specified collection into the specified collection.
-remove() method is used to remove the specified element from the specified collection.
-removeAll() method is used to remove the specified collection from the specified collection.
-retainAll() method is used to retain the specified collection from the specified collection.
-clear() method is used to remove all the elements from the specified collection.
-contains() method is used to check whether the specified element is present in the specified collection or not.
-containsAll() method is used to check whether the specified collection is present in the specified collection or not.
-isEmpty() method is used to check whether the specified collection is empty or not.
-size() method is used to return the number of elements in the specified collection.
-toArray() method is used to return an array containing all the elements of the specified collection.
-iterator() method is used to return an iterator over the elements of the specified collection.
-listIterator() method is used to return a list iterator over the elements of the specified collection.
-spliterator() method is used to create a late-binding and fail-fast Spliterator over the elements in the specified collection.
-forEach() method is used to perform the given action for each element of the Iterable until all elements have been processed or the action throws an exception.
-removeIf() method is used to remove all of the elements of this collection that satisfy the given predicate.
-stream() method is used to return a sequential Stream with this collection as its source.
-parallelStream() method is used to return a possibly parallel Stream with this collection as its source.
-toArray() method is used to return an array containing all the elements of this collection.
-toArray() method is used to return an array containing all the elements of this collection; the runtime type of the returned array is that of the specified array. and many more methods are there in the Collection framework.
+* add() method is used to insert the specified element into the specified collection.
+* addAll() method is used to insert the specified collection into the specified collection.
+* remove() method is used to remove the specified element from the specified collection.
+* removeAll() method is used to remove the specified collection from the specified collection.
+* retainAll() method is used to retain the specified collection from the specified collection.
+* clear() method is used to remove all the elements from the specified collection.
+* contains() method is used to check whether the specified element is present in the specified collection or not.
+* containsAll() method is used to check whether the specified collection is present in the specified collection or not.
+* isEmpty() method is used to check whether the specified collection is empty or not.
+* size() method is used to return the number of elements in the specified collection.
+* toArray() method is used to return an array containing all the elements of the specified collection.
+* iterator() method is used to return an iterator over the elements of the specified collection.
+* listIterator() method is used to return a list iterator over the elements of the specified collection.
+* spliterator() method is used to create a late-binding and fail-fast Spliterator over the elements in the specified collection.
+* forEach() method is used to perform the given action for each element of the Iterable until all elements have been processed or the action throws an exception.
+* removeIf() method is used to remove all of the elements of this collection that satisfy the given predicate.
+* stream() method is used to return a sequential Stream with this collection as its source.
+* parallelStream() method is used to return a possibly parallel Stream with this collection as its source.
+* toArray() method is used to return an array containing all the elements of this collection.
+* toArray() method is used to return an array containing all the elements of this collection; the runtime type of the returned array is that of the specified array. and many more methods are there in the Collection framework.
 
 _**Comparator and Comparable interfaces.**_
 
