@@ -1434,3 +1434,200 @@ public class Main {
     }
 }
 ```
+## Inner Classes
+Java inner class or nested class is a class that is declared inside the class or interface. We use inner classes to logically group classes and interfaces in one place to be more readable and maintainable.Private methods of the outer class can be accessed, so bringing a new dimension and making it closer to the real world.
+
+**Types of Inner Classes**
+There are four types of inner classes in Java:
+
+### Member Inner Class
+A member inner class is a class that is defined within another class. It is a non-static class. It can access all the members of the outer class including private data members and methods. It can also be accessed by any other class within the package. It cannot access local variables of a method unless they are declared final.
+```
+public class OuterClass {  
+    private int data = 30;  
+    class InnerClass{  
+        void msg(){System.out.println("data is "+data);}  
+    }  
+    public static void main(String args[]){  
+        OuterClass obj = new OuterClass();  
+        OuterClass.InnerClass in = obj.new InnerClass();  
+        in.msg();  
+    }  
+}  
+```
+### Local Inner Class
+A local inner class is a class that is defined within a method. It is a non-static class. It cannot access any non-final local variables of the enclosing method. It can access all the members of the enclosing class. It cannot be accessed from outside the method.
+```
+public class OuterClass{  
+    private int data=30;  
+    void display(){  
+        class Local{  
+            void msg(){System.out.println(data);}  
+        }  
+        Local l=new Local();  
+        l.msg();  
+    }  
+    public static void main(String args[]){  
+        OuterClass obj=new OuterClass();  
+        obj.display();  
+    }  
+}
+```
+### Anonymous Inner Class
+An anonymous inner class is a class that has no name. It is created for implementing interfaces and extending classes but has no use after creating an object of it. It is created using new keyword. It can be created only inside a method and cannot be declared inside a class or interface. It cannot have a constructor. It can access all the members of the enclosing class including private data members and methods. It cannot access local variables of a method unless they are declared final.
+```
+interface Message{  
+    void msg();  
+}
+public class TestAnonymousInner{  
+    public static void main(String args[]){  
+        Message m = new Message(){  
+            public void msg(){
+                System.out.println("Hello anonymous inner class");
+            }  
+        };  
+        m.msg();  
+    }  
+}
+```
+### Static Nested Class
+A static nested class is a class that is defined within another class with the static keyword. It cannot access non-static data members and methods. It can be accessed using the outer class name. It cannot access non-static (instance) data members or methods. It can access static data members of outer class including private. It can be accessed by other classes by outer class name. It cannot access non-static (instance) data members or methods. It can access static data members of outer class including private. It can be accessed by other classes by outer class name.
+
+```
+class OuterClass{  
+    static int data=30;  
+    static class Inner{  
+        void msg(){System.out.println("data is "+data);}  
+    }  
+    public static void main(String args[]){  
+        OuterClass.Inner obj=new OuterClass.Inner();  
+        obj.msg();  
+    }  
+}
+```
+## Threads
+
+The Java run-time system depends on threads for many things, and all the class libraries are designed with multithreading in mind. In fact, Java uses threads to enable the entire environment to be asynchronous. This helps reduce inefficiency by preventing the waste of CPU cycles.
+The benefit of Java’s multithreading is that the main loop/polling mechanism is eliminated. One thread can pause without stopping other parts of your program. For example, the idle time created when a thread reads data from a network or waits for user input can be utilized elsewhere. Multithreading allows animation loops to sleep for a second between each frame without causing the whole system to pause. When a thread blocks in a Java program, only the single thread that is blocked pauses. All other threads continue to run.
+
+**Thread Priorities**
+Java assigns to each thread a priority that determines how that thread should be treated with respect to the others. Thread priorities are integers that specify the relative priority of one thread to another. As an absolute value, a priority is meaningless; a higher-priority thread doesn’t run any faster than a lower-priority thread if it is the only thread running. Instead, a thread’s priority is used to decide when to switch from one running thread to the next. This is called a context switch. The rules that determine when a context switch takes place are simple:
+
+A thread can voluntarily relinquish control. This is done by explicitly yielding, sleeping, or blocking on pending I/O. In this scenario, all other threads are examined, and the highest-priority thread that is ready to run is given the CPU.
+A thread can be preempted by a higher-priority thread. In this case, a lower-priority thread that does not yield the processor is simply preempted—no matter what it is doing— by a higher-priority thread. Basically, as soon as a higher-priority thread wants to run, it does. This is called preemptive multitasking.
+
+**The Thread Class and the Runnable Interface**
+Java’s multithreading system is built upon the Thread class, its methods, and its companion interface, Runnable. Thread encapsulates a thread of execution. Since you can’t directly refer to the ethereal state of a running thread, you will deal with it through its proxy, the Thread instance that spawned it. To create a new thread, your program will either extend Thread or implement the Runnable interface.
+The Thread class defines several methods that help manage threads. The ones that will be used in this chapter are shown here:
+
+**Method Meaning**
+* getName : Obtain a thread’s name.
+* getPriority : Obtain a thread’s priority.
+* isAlive : Determine if a thread is still running.
+* join : Wait for a thread to terminate.
+* run : Entry point for the thread.
+* sleep : Suspend a thread for a period of time.
+* start : Start a thread by calling its run method.
+
+**The Main Thread**
+When a Java program starts up, one thread begins running immediately. This is usually called the main thread of your program, because it is the one that is executed when your program begins. The main thread is important for two reasons:
+It is the thread from which other “child” threads will be spawned.
+Often, it must be the last thread to finish execution because it performs various shutdown actions.
+Although the main thread is created automatically when your program is started, it can be controlled through a Thread object. To do so, you must obtain a reference to it by calling the method currentThread( ), which is a public static member of Thread. Its general form is shown here:
+```
+static Thread currentThread( )
+```
+This method returns a reference to the thread in which it is called. Once you have a reference to the main thread, you can control it just like any other thread.
+
+**Creating Threads and starting.**
+In the most general sense, you create a thread by instantiating an object of type Thread. Java defines two ways in which this can be accomplished:
+
+You can implement the Runnable interface.
+You can extend the Thread class, itself.
+
+**Implementing Runnable**
+The easiest way to create a thread is to create a class that implements the Runnable interface. Runnable abstracts a unit of executable code. You can construct a thread on any object that implements Runnable. To implement Runnable, a class need only implement a single method called run(), which is declared like this:
+```
+public void run( )
+```
+Inside run(), you will define the code that constitutes the new thread. It is important to understand that run() can call other methods, use other classes, and declare variables, just like the main thread can. The only difference is that run( ) establishes the entry point for another, concurrent thread of execution within your program. This thread will end when run() returns.
+After you create a class that implements Runnable, you will instantiate an object of type Thread from within that class. Thread defines several constructors. The one that we will use is shown here:
+```
+Thread(Runnable threadOb, String threadName)
+```
+In this constructor, threadOb is an instance of a class that implements the Runnable interface.
+
+**The second way to create a thread is to create a new class that extends Thread, and then to**
+create an instance of that class. The extending class must override the run( ) method, which is the entry point for the new thread. It must also call start( ) to begin execution of the new thread. Here is the preceding program rewritten to extend Thread:
+```
+// Create a second thread by extending Thread
+class NewThread extends Thread {
+NewThread() {
+// Create a new, second thread
+super("Demo Thread");
+System.out.println("Child thread: " + this);
+start(); // Start the thread
+}
+// This is the entry point for the second thread.
+public void run() {
+try {
+for(int i = 5; i > 0; i--) {
+System.out.println("Child Thread: " + i);
+Thread.sleep(500);
+}
+} catch (InterruptedException e) {
+System.out.println("Child interrupted.");
+}
+System.out.println("Exiting child thread.");
+}
+}
+class ExtendThread {
+public static void main(String args[]) {
+new NewThread(); // create a new thread
+try {
+for(int i = 5; i > 0; i--) {
+System.out.println("Main Thread: " + i);
+Thread.sleep(1000);
+}
+} catch (InterruptedException e) {
+System.out.println("Main thread interrupted.");
+}
+System.out.println("Main thread exiting.");
+}
+}
+```
+### Using isAlive( ) and join( )
+
+often you will want the main thread to finish last. In the preceding examples, this is accomplished by calling sleep( ) within main( ), with a long enough delay to ensure that all child threads terminate prior to the main thread. However, this is hardly a satisfactory solution, and it also raises a larger question: How can one thread know when another thread has ended? Fortunately, Thread provides a means by which you can answer this question.
+
+Two ways exist to determine whether a thread has finished. First, you can call isAlive( ) on the thread. This method is defined by Thread, and its general form is shown here:
+```
+final boolean isAlive( )
+```
+The isAlive( ) method returns true if the thread upon which it is called is still running. It returns false otherwise.
+While isAlive( ) is occasionally useful, the method that you will more commonly use to wait for a thread to finish is called join( ), shown here:
+```
+final void join( ) throws InterruptedException
+```
+This method waits until the thread on which it is called terminates. Its name comes from the concept of the calling thread waiting until the specified thread joins it. Additional forms of join( ) allow you to specify a maximum amount of time that you want to wait for the specified thread to terminate.
+
+### Synchronization
+* When two or more threads need access to a shared resource, they need some way to ensure that the resource will be used by only one thread at a time. The process by which this is achieved is called synchronization. As you will see, Java provides unique, language-level support for it.
+* Key to synchronization is the concept of the monitor (also called a semaphore). A monitor is an object that is used as a mutually exclusive lock, or mutex. Only one thread can own a monitor at a given time. When a thread acquires a lock, it is said to have entered the monitor. All other threads attempting to enter the locked monitor will be suspended until the first thread exits the monitor. These other threads are said to be waiting for the monitor. A thread that owns a monitor can reenter the same monitor if it so desires.
+* You can synchronize your code in either of two ways. Both involve the use of the synchronized keyword
+
+**Using Synchronized Methods**
+Synchronization is easy in Java, because all objects have their own implicit monitor associated with them. To enter an object’s monitor, just call a method that has been modified with the synchronized keyword.
+you must serialize access to call( ). That is, you must restrict its access to only one thread at a time. To do this, you simply need to precede call( )’s definition with the keyword synchronized
+
+**The synchronized Statement**
+While creating synchronized methods within classes that you create is an easy and effective means of achieving synchronization, it will not work in all cases. To understand why, consider the following. Imagine that you want to synchronize access to objects of a class that was not designed for multithreaded access. That is, the class does not use synchronized methods. Further, this class was not created by you, but by a third party, and you do not have access to the source code. Thus, you can’t add synchronized to the appropriate methods within the class. How can access to an object of this class be synchronized? Fortunately, the solution to this problem is quite easy: You simply put calls to the methods defined by this class inside a synchronized block.
+
+This is the general form of the synchronized statement:
+```
+synchronized(object) {
+// statements to be synchronized
+}
+```
+**Suspending, Resuming, and Stopping Threads**
+Sometimes, suspending execution of a thread is useful. For example, a separate thread can be used to display the time of day. If the user doesn’t want a clock, then its thread can be suspended. Whatever the case, suspending a thread is a simple matter. Once suspended, restarting the thread is also a simple matter. The mechanisms to suspend, stop, and resume threads differ between early versions of Java, such as Java 1.0, and modern versions, beginning with Java 2. Although you should use the modern approach for all new code, you still need to understand how these operations were accomplished for earlier Java environments. For example, you may need to update or maintain older, legacy code. You also need to understand why a change was made. For these reasons, the next section describes the original way that the execution of a thread was controlled, followed by a section that describes the modern approach.
