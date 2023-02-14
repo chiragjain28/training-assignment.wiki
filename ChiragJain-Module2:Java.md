@@ -1194,9 +1194,154 @@ public class FileDemo {
 
 **Class Hierarchy of various File IO classes.**
 
-** InputStream ** - Java application uses an input stream to read data from a source; it may be a file, an array, peripheral device or socket. InputStream
+**InputStream** - Java application uses an input stream to read data from a source; it may be a file, an array, peripheral device or socket. InputStream
 class is an abstract class. It is the superclass of all classes representing an input stream of bytes.
  
 ![image](https://user-images.githubusercontent.com/103531814/218637206-99cb8fde-df0d-48ce-a3c2-0e869cc361bc.png)
 
 **OutputStream** - Java application uses an output stream to write data to a destination; it may be a file, an array, peripheral device or socket. OutputStream class is an abstract class. It is the superclass of all classes representing an output stream of bytes.
+
+##Java Stream API
+* when you want to work with lot of data and want to use multiple threads, Its always better to have immutable data.
+* in java 8, we got a concept called stream.
+* we got stream() as well as parallelStream().
+* When we got huge amount of data and you want to do the processing using multiple threads, you can use parallelStream() and the beauty is that you don't have to create parallel threads, java will handle that for you.
+* stream() method will returan you a stream object.
+* Once we consume the stream we can not use it again. (i.e. we can't use it again).
+* You can use the map() method of Stream class to perform the operation on data. operation like double the value, Subtract the value etc.
+
+Example to double the value using Stream.
+```
+List<Integer> nums=Arrays.asList(54,6,35,24,3);
+Stream<Integer> data=nums.stream().map(n -> 2*n);
+data.forEach(n -> System.out.println(n));
+```
+
+if you want to perform above operation to only odd number then use filter()->
+```
+Stream<Integer> data=nums.stream().filter(n -> n/2==1).map(n -> 2*n).forEach(n -> System.out.println(n));
+```
+the filter in above line takes an object of pridicate (i.e. it return boolean value in filter).
+What if we don't want to use the lamda function in this filter() method then we can create an object of Predicate ->
+```
+Predicate<Integer> predi=new Predicate<Integer>(){
+@Overide
+public boolean test(Integer n){
+return (n%2==1);
+}
+}
+Stream<Integer> data=nums.stream().filter(predi).map(n -> 2*n).forEach(n -> System.out.println(n));
+```
+
+if you want to sort it also, then ->
+```
+Stream<Integer> data=nums.stream().sorted().filter(n -> n/2==1).map(n -> 2*n).forEach(n -> System.out.println(n));
+Now instead of printing we want ot add all the values we can use reduce() method.
+int sum=nums.stream().filter(predi).map(n -> 2*n).reduce(0, (c,e) -> c+e);
+```
+
+Sometimes your values are dependent upon previous or earlier opertation in that case don't use parallelStream.
+
+### Lambda Expressions:
+Java 8 introduced Lambda Expressions as a concise way of representing functional interfaces.
+A lambda expression is an anonymous function that can be treated as an object.
+They are used to pass behavior as a method argument.
+```
+// Define a functional interface
+interface MathOperation {
+  int operation(int a, int b);
+}
+
+// Define a lambda expression and assign it to a variable of the functional interface type
+MathOperation add = (a, b) -> a + b;
+
+// Use the lambda expression
+int result = add.operation(3, 4);
+System.out.println("Result: " + result); // Output: Result: 7
+```
+
+### Functional Interfaces:
+A functional interface is an interface that has only one abstract method.
+Java 8 comes with several functional interfaces, like Predicate, Function, Consumer, etc.
+A lambda expression can be used to provide the implementation of the abstract method of a functional interface.
+```
+// Define a functional interface
+interface MyFunctionalInterface {
+  void process();
+}
+
+// Use the functional interface
+MyFunctionalInterface process = () -> System.out.println("Processing");
+process.process(); // Output: Processing
+```
+
+### Supplier, Consumer and BiConsumer:
+Supplier is a functional interface that represents a function that returns a value without taking any argument.
+```
+// Use the Supplier functional interface
+Supplier<String> supplier = () -> "Supplier result";
+System.out.println(supplier.get()); // Output: Supplier result
+```
+Consumer is a functional interface that represents a function that takes a single argument but doesn't return any value.
+```
+// Use the Consumer functional interface
+Consumer<String> consumer = (s) -> System.out.println("Consuming: " + s);
+consumer.accept("Consumer input"); // Output: Consuming: Consumer input
+```
+
+BiConsumer is a functional interface that represents a function that takes two arguments but doesn't return any value.
+```
+// Use the BiConsumer functional interface
+BiConsumer<String, String> biConsumer = (s1, s2) -> System.out.println("Consuming: " + s1 + " and " + s2);
+biConsumer.accept("BiConsumer input 1", "BiConsumer input 2"); // Output: Consuming: BiConsumer input 1 and BiConsumer input 2
+```
+
+### Predicate and BiPredicate:
+Predicate is a functional interface that represents a function that takes one argument and returns a boolean value.
+It has a method called test() and this test returns true or false.
+```
+// Use the Predicate functional interface
+Predicate<Integer> isEven = (i) -> i % 2 == 0;
+System.out.println(isEven.test(4)); // Output: true
+```
+
+BiPredicate is a functional interface that represents a function that takes two arguments and returns a boolean value.
+```
+// Use the BiPredicate functional interface
+BiPredicate<Integer, Integer> isGreater = (i1, i2) -> i1 > i2;
+System.out.println(isGreater.test(4, 2)); //
+```
+### Function and BiFunction:
+Function is a functional interface that represents a function that takes one argument and returns a value.
+```
+// Use the Function functional interface
+Function<Integer, String> intToString = (i) -> Integer.toString(i);
+System.out.println(intToString.apply(123)); // Output: 123
+```
+BiFunction is a functional interface that represents a function that takes two arguments and returns a
+```
+// Use the BiFunction functional interface
+BiFunction<Integer, Integer, String> sumToString = (i1, i2) -> Integer.toString(i1 + i2);
+System.out.println(sumToString.apply(2, 3)); // Output: 5
+```
+### UnaryOperator and BinaryOperator
+BinaryOperator is a special type of functional interface that extends the BiFunction interface and operates on two values of the same type.
+```
+// Use the BinaryOperator functional interface
+BinaryOperator<Integer> max = (i1, i2) -> Math.max(i1, i2);
+System.out.println(max.apply(5, 3)); // Output: 5
+```
+### Using Java Streams with Collections:
+Java Streams provide a way to process data in a functional way, including processing collections.
+```
+// Create a list of integers
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+
+// Use the stream API to filter and map the elements in the list
+List<Integer> filteredAndSquared = numbers.stream()
+.filter(n -> n % 2 == 0)
+.map(n -> n * n)
+.collect(Collectors.toList());
+
+System.out.println(filteredAndSquared); // Output: [4, 16]
+```
