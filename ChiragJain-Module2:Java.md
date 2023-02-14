@@ -1201,7 +1201,7 @@ class is an abstract class. It is the superclass of all classes representing an 
 
 **OutputStream** - Java application uses an output stream to write data to a destination; it may be a file, an array, peripheral device or socket. OutputStream class is an abstract class. It is the superclass of all classes representing an output stream of bytes.
 
-##Java Stream API
+## Java Stream API
 * when you want to work with lot of data and want to use multiple threads, Its always better to have immutable data.
 * in java 8, we got a concept called stream.
 * we got stream() as well as parallelStream().
@@ -1344,4 +1344,93 @@ List<Integer> filteredAndSquared = numbers.stream()
 .collect(Collectors.toList());
 
 System.out.println(filteredAndSquared); // Output: [4, 16]
+```
+
+## Serialization
+
+### ObjectOutputStream and ObjectInputStream.
+The ObjectOuputStream class of java.io package can be used to write objects that can be read by ObjectInputStream.
+
+They are used to serialize objects. Serialization is the process of converting an object into a stream of bytes. The stream of bytes can be saved to a file or sent over a network. The stream of bytes can be converted back into an object. This process is called deserialization.
+```
+import java.io.*;
+FileOutputStream fos = new FileOutputStream("temp.out");
+ObjectOutputStream oos = new ObjectOutputStream(fos);
+oos.writeObject(new Integer(42));
+oos.close();
+import java.io.*;
+FileInputStream fis = new FileInputStream("temp.out");
+ObjectInputStream ois = new ObjectInputStream(fis);
+Integer i = (Integer) ois.readObject();
+ois.close();
+```
+### Object Graphs
+An object graph contains a set of objects that are automatically serialized given that the object that contains the reference is serialized too. Any object that is serialized and contains an object reference, the object reference will be serialized by the JVM.
+```
+import java.io.*;
+class A implements Serializable {
+    B b;
+}
+class B implements Serializable {
+    C a;
+}
+class C implements Serializable {
+    int i = 10;
+}
+public class Main {
+    public static void main(String[] args) throws Exception {
+        A a = new A();
+        FileOutputStream fos = new FileOutputStream("temp.out");
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+        oos.writeObject(a);
+        oos.close();
+
+        FileInputStream fis = new FileInputStream("temp.out");
+        ObjectInputStream ois = new ObjectInputStream(fis);
+        A a2 = (A) ois.readObject();
+        ois.close();
+        // Output : a2.b.a.i = 10
+    }
+}
+```
+
+### Using writeObject and readObject
+Java classes which require user defined handling of serialization and deserialization, they need to use readObject and writeObject methods.
+The writeObject method writes the byte stream in physical location.
+The readObject method is used to read byte stream from physical location and type cast to required class.
+```
+import java.io.*;
+class A implements Serializable {
+    B b;
+    private void writeObject(ObjectOutputStream oos) throws Exception {
+        oos.defaultWriteObject();
+        oos.writeInt(b.i);
+    }
+    private void readObject(ObjectInputStream ois) throws Exception {
+        ois.defaultReadObject();
+        b = new B(ois.readInt());
+    }
+}
+class B implements Serializable {
+    int i;
+    B(int i) {
+        this.i = i;
+    }
+}
+public class Main {
+    public static void main(String[] args) throws Exception {
+        A a = new A();
+        a.b = new B(10);
+        FileOutputStream fos = new FileOutputStream("temp.out");
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+        oos.writeObject(a);
+        oos.close();
+
+        FileInputStream fis = new FileInputStream("temp.out");
+        ObjectInputStream ois = new ObjectInputStream(fis);
+        A a2 = (A) ois.readObject();
+        ois.close();
+        // Output : a2.b.i = 10
+    }
+}
 ```
