@@ -654,21 +654,22 @@ The getCause( ) method returns the exception that underlies the current exceptio
 
 ## Strings
 
-### String Constructors, StringBuilder and StringBuffer.
-
 To create a String initialized by an array of characters, use the constructor shown here: String(char chars[ ])
 The contents of the array are copied whenever you create a String object from an array. If you modify the contents of the array after you have created the string, the String will be unchanged.
+
 ### Special String Operations
 These operations include the automatic creation of new String instances from string literals, concatenation of multiple String objects by use of the + operator, and the conversion of other data types to a string representation. There are explicit methods available to perform all of these functions, but Java does them automatically as a convenience for the programmer and to add clarity.
 
-String Concatenation: In general, Java does not allow operators to be applied to String objects. The one exception to this rule is the + operator, which concatenates two strings, producing a String object as the result.
-When Java converts data into its string representation during concatenation, it does so by calling one of the overloaded versions of the string conversion method valueOf( ) defined by String. valueOf() is overloaded for all the simple types and for type Object. For the simple types, valueOf() returns a string that contains the human-readable equivalent of the value with which it is called.
+* String Concatenation: In general, Java does not allow operators to be applied to String objects. The one exception to this rule is the + operator, which concatenates two strings, producing a String object as the result.
+* When Java converts data into its string representation during concatenation, it does so by calling one of the overloaded versions of the string conversion method valueOf( ) defined by String. valueOf() is overloaded for all the simple types and for type Object. For the simple types, valueOf() returns a string that contains the human-readable equivalent of the value with which it is called.
 
 ### Character Extraction
-charAt() : To extract a single character from a String, you can refer directly to an individual character via the charAt() method. It has this general form: char charAt(int where)
-getChars() : If you need to extract more than one character at a time, you can use the getChars( ) method. It has this general form:
-void getChars(int sourceStart, int sourceEnd, char target[ ], int targetStart)
-toCharArray( ) : If you want to convert all the characters in a String object into a character array, the easiest way is to call toCharArray( ). It returns an array of characters for the entire string. It has this general form:
+* charAt() : To extract a single character from a String, you can refer directly to an individual character via the charAt() method. It has this general form: char charAt(int where)
+* getChars() : If you need to extract more than one character at a time, you can use the getChars( ) method. It has this general form:
+  ```
+  void getChars(int sourceStart, int sourceEnd, char target[ ], int targetStart)
+  ```
+* toCharArray( ) : If you want to convert all the characters in a String object into a character array, the easiest way is to call toCharArray( ). It returns an array of characters for the entire string. It has this general form:
 ```
 char[ ] toCharArray( )
 ```
@@ -778,7 +779,7 @@ System.out.println(sb);
 ```
 
 reverse() : You can reverse the characters within a StringBuffer object using reverse( ), shown here: StringBuffer reverse()
-StringBuilder
+### StringBuilder
 It is identical to StringBuffer except for one important difference: it is not synchronized, which means that it is not thread-safe. The advantage of StringBuilder is faster performance. However, in cases in which you are using multithreading, you must use StringBuffer rather than StringBuilder.
 contructores :-
 
