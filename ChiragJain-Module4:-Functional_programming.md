@@ -38,10 +38,13 @@ Haskell, JavaScript, Python, Scala, Erlang, Lisp, ML, Clojure, OCaml, Common Lis
 # Important Terms of Functional Programming
 
 ### Pure functions
-These functions have two main properties. First, they always produce the same output for same arguments irrespective of anything else. 
-Secondly, they have no side-effects i.e. they do not modify any arguments or local/global variables or input/output streams. 
-Later property is called immutability. The pure function’s only result is the value it returns. They are deterministic. 
-Programs done using functional programming are easy to debug because pure functions have no side effects or hidden I/O. Pure functions also make it easier to write parallel/concurrent applications. When the code is written in this style, a smart compiler can do many things – it can parallelize the instructions, wait to evaluate results when needing them, and memorize the results since the results never change as long as the input doesn’t change. 
+> Pure functions have two main properties:
+>    They always produce the same output for the same input arguments.
+>    They have no side-effects, which means they do not modify any arguments or local/global variables or input/output streams.
+> The second property is called immutability, and pure functions are deterministic.
+> Programs written using functional programming are easy to debug because pure functions have no side-effects or hidden I/O.
+> Pure functions make it easier to write parallel/concurrent applications because they have no mutable state.
+> When code is written in a pure functional style, a smart compiler can perform optimizations like parallelizing instructions, deferring evaluation of results, and caching results since the output is always the same for the same input. 
 example of the pure function: 
 ```
 sum(x, y)           // sum is function taking x and y as arguments
