@@ -191,16 +191,16 @@ return studentGrades;
 ### Reduce
 The reduce() method reduces an array of values down to just one value. To get the output value, it runs a reducer function on each element of the array.
 
-Examples
-The following example adds every number together in an array of numbers.
+**Examples**
+```
+
+const sum = (accumulatedSum, arrayItem) => accumulatedSum + arrayItem  
+[1, 2, 3].reduce(sum);
+// 6
 
 ```
-const numbers = [1, 2, 3, 4];
-const sum = numbers.reduce(function (result, item) {
-  return result + item;
-}, 0);
-console.log(sum); // 10
-```
+
+![image](https://user-images.githubusercontent.com/103531814/221115565-ada695b9-75ab-4f13-b1aa-34c8ce4042f3.png)
 
 In the next example, reduce() is used to transform an array of strings into a single object that shows how many times each string appears in the array. Notice this call to reduce passes an empty object {} as the initialValue parameter. This will be used as the initial value of the accumulator (the first argument) passed to the callback function.
 
@@ -229,18 +229,8 @@ Output:
  */
 
 ```
-**Example 2**
-```
 
-const sum = (accumulatedSum, arrayItem) => accumulatedSum + arrayItem  
-[1, 2, 3].reduce(sum);
-// 6
-
-```
-
-![image](https://user-images.githubusercontent.com/103531814/221115565-ada695b9-75ab-4f13-b1aa-34c8ce4042f3.png)
-
-
+![image](https://user-images.githubusercontent.com/103531814/221116858-657b8985-7f66-46b7-bd99-2f6fbca5f2ab.png)
 
 ### Currying
 
