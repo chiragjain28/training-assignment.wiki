@@ -15,7 +15,7 @@ Haskell, JavaScript, Python, Scala, Erlang, Lisp, ML, Clojure, OCaml, Common Lis
 
 ![image](https://user-images.githubusercontent.com/103531814/221101892-f214bc05-43f1-4a19-a370-321c45952131.png)
 
-Functional Programming And Object Oriented Programming
+**Functional Programming vs Object Oriented Programming**
 
 ![image](https://user-images.githubusercontent.com/103531814/221103608-1af656e0-488f-4b67-af26-d86685acfe0c.png)
 
@@ -37,7 +37,7 @@ Functional Programming And Object Oriented Programming
 
 # Important Terms of Functional Programming
 
-**Pure functions**
+### Pure functions
 These functions have two main properties. First, they always produce the same output for same arguments irrespective of anything else. 
 Secondly, they have no side-effects i.e. they do not modify any arguments or local/global variables or input/output streams. 
 Later property is called immutability. The pure function’s only result is the value it returns. They are deterministic. 
@@ -49,7 +49,7 @@ sum(x, y)           // sum is function taking x and y as arguments
 
 ```
 
-**Recursion**
+### Recursion
 There are no “for” or “while” loop in functional languages. Iteration in functional languages is implemented through recursion. Recursive functions repeatedly call themselves, until it reaches the base case. 
 example of the recursive function:  
 
@@ -61,7 +61,7 @@ fib(n)
         return fib(n - 1) + fib(n - 2);
 ```
 
-**Referential transparency**
+### Referential transparency
 In functional programs variables once defined do not change their value throughout the program. Functional programs do not have assignment statements. If we have to store some value, we define new variables instead. This eliminates any chances of side effects because any variable can be replaced with its actual value at any point of execution. State of any variable is constant at any instant. 
 Example:  
 ```
@@ -69,7 +69,7 @@ x = x + 1 // this changes the value assigned to the variable x.
           // So the expression is not referentially transparent. 
 ```
 
-**Functions are First-Class and can be Higher-Order**
+### Functions are First-Class and can be Higher-Order
 First-class functions are treated as first-class variable. The first class variables can be passed to functions as parameter, can be returned from functions or stored in data structures. Higher order functions are the functions that take other functions as arguments and they can also return functions. 
 
 Example: 
@@ -85,5 +85,5 @@ show_output(print_gfg)  // passing function in another function
 
 ```
 
-**Variables are Immutable**
+### Variables are Immutable
 In functional programming, we can’t modify a variable after it’s been initialized. We can create new variables – but we can’t modify existing variables, and this really helps to maintain state throughout the runtime of a program. Once we create a variable and set its value, we can have full confidence knowing that the value of that variable will never change.
