@@ -229,6 +229,18 @@ Output:
  */
 
 ```
+**Example 2**
+```
+
+const sum = (accumulatedSum, arrayItem) => accumulatedSum + arrayItem  
+[1, 2, 3].reduce(sum);
+// 6
+
+
+![image](https://user-images.githubusercontent.com/103531814/221115565-ada695b9-75ab-4f13-b1aa-34c8ce4042f3.png)
+
+```
+
 
 ### Currying
 
