@@ -128,7 +128,7 @@ const numbers = [1, 2, 3, 4, 5];
 const sumNumbers = (n) => n.reduce((acc, current) => acc + current);
 
 ```
-**Imperative programming**
+******Imperative programming******
 
 Imperative programming is a programming paradigm where we specify the program logic describing the flow control. Imperative programming is all about how to achieve a certain result.
 
