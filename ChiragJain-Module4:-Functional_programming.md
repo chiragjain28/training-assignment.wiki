@@ -147,7 +147,7 @@ return finalResult;
 ```
 Functional programming favors declarative programming over imperative programming—rather than thinking about how to do it, it relies on what to do.
 
-### MAP
+### Map
 The map() method is used for creating a new array from an existing one, applying a function to each one of the elements of the first array.
 In the following example, each number in an array is doubled.
 
