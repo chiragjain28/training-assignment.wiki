@@ -87,3 +87,62 @@ show_output(print_gfg)  // passing function in another function
 
 ### Variables are Immutable
 In functional programming, we can’t modify a variable after it’s been initialized. We can create new variables – but we can’t modify existing variables, and this really helps to maintain state throughout the runtime of a program. Once we create a variable and set its value, we can have full confidence knowing that the value of that variable will never change.
+
+# Functional Programming in JavaScript
+
+JavaScript is a multi-paradigm language that allows you to freely mix and match object-oriented, procedural, and functional paradigms.
+
+**First-Class Objects**
+
+Functions in JavaScript are first-class objects, also known as “first-class citizens.” This means that we can work with functions in JavaScript the same way as variables.
+
+```
+const sum = (a, b) => a + b;
+
+const resultSum = sum(1, 2);
+
+const sumAgain = (a, b, sum) => sum(a, b);
+
+```
+
+Functions in JavaScript are objects—they can have properties and have a link back to their constructor function.
+
+We can work with functions in JavaScript in a lot of different ways. For example:
+
+* We can assign them in a variable as a value.
+* We can pass them as arguments to other functions.
+* We can return them as a return value of another function.
+* We can include them in different data structures.
+
+**Declarative vs. Imperative**
+
+Declarative and imperative programming are different programming paradigms that can help you to achieve different results.
+
+**Declarative programming**
+
+Declarative programming is a programming paradigm where we specify the program logic without describing the flow control. Declarative programming is all about what to do to achieve a certain result.
+
+```
+const numbers = [1, 2, 3, 4, 5];
+
+const sumNumbers = (n) => n.reduce((acc, current) => acc + current);
+
+```
+**Imperative programming**
+
+Imperative programming is a programming paradigm where we specify the program logic describing the flow control. Imperative programming is all about how to achieve a certain result.
+
+```
+const numbers = [1, 2, 3, 4, 5];
+
+const sumNumbers = (n) => {
+
+let finalResult = 0;
+for (let i = 0; i < n.length; i++) {
+  finalResult += n[i];
+  }
+return finalResult;
+}
+
+```
+Functional programming favors declarative programming over imperative programming—rather than thinking about how to do it, it relies on what to do.
