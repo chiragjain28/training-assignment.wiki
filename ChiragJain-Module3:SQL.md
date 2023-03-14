@@ -43,7 +43,7 @@ Here, the clients make requests through a graphical user interface (GUI), and th
 5. Date and Time Datatype : The details are given in below table. 
 ![image](https://user-images.githubusercontent.com/103531814/224924544-6fea2931-a2a2-46f7-9b77-c6d33fcc09c8.png)
 
-## SQL DATABASE
+## DATABASE commands
 
 For storing data in tables, first we need to create database
 
@@ -222,3 +222,68 @@ DROP TEMPORARY TABLE table_name;
   [WHERE conditions];
 ``` 
 **OR REPLACE**: It is optional. It is used when a VIEW already exists. If you do not specify this clause and the VIEW already exists, the CREATE VIEW statement will return an error.
+
+## SQL CLAUSE
+
+**WHERE clauses**
+
+* WHERE used to limit the number of rows affected by a select statement or returned by a query.
+* Actually, it filters the records. It returns only those queries which fulfill the specific conditions.
+* WHERE clause is used in SELECT, UPDATE, DELETE statement etc.
+```
+SELECT column1, column 2, ... column n  
+FROM    table_name  
+WHERE [conditions]  
+```
+**AND**
+
+* The SQL AND condition is used in SQL query to create two or more conditions to be met.
+* It is used in SQL SELECT, INSERT, UPDATE and DELETE
+```
+SELECT * FROM employee WHERE Department = "IT" AND Location = "Chennai"; 
+``` 
+**OR**
+
+* The SQL OR condition is used in SQL query to create a SQL statement where records are returned when any one condition met.
+* It can be used in a SELECT statement, INSERT statement, UPDATE statement or DELETE statement.
+```
+SELECT columns FROM tables WHERE condition 1 OR condition 2;  
+```
+**AS**
+
+The As is used to give alias name to the column or table
+```
+SELECT Column_Name1 AS New_Column_Name FROM Table_Name; 
+```   
+**GROUP BY**
+
+* Group By statement is used for organizing similar data into groups.
+* The data is further organized with the help of equivalent function.
+* It means, if different rows in a precise column have the same values, it will arrange those rows in a group.
+* The SELECT statement is used with the GROUP BY clause in the SQL query.
+* WHERE clause is placed before the GROUP BY clause in SQL.
+* ORDER BY clause is placed after the GROUP BY clause in SQL.
+```
+SELECT column1, aggregate function(column2)  
+FROM table_name  
+WHERE condition  
+GROUP BY column1, column2  
+ORDER BY column1, column2;  
+```
+
+**HAVING clause**
+The HAVING clause places the condition in the groups defined by the GROUP BY clause in the SELECT statement.
+This SQL clause is implemented after the 'GROUP BY' clause in the 'SELECT' statement.
+```
+SELECT column_Name1, aggregate_function_name(column_Name) 
+FROM table_name 
+GROUP BY column_Name1 
+HAVING condition;  
+Order By Clause
+```
+Order by clause is used to order table in an order according to specific column name in ascending or descending order If we are not writing anything with order by then it is considered to be asc.
+```
+SELECT * FROM table_name ORDER BY column_name; 
+OR
+SELECT * FROM table_name ORDER BY column_name asc;
+```
