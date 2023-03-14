@@ -161,7 +161,6 @@ DELETE FROM table_name [WHERE condition];
 The ALTER TABLE statement in SQL allows you to add, modify, and delete columns of an existing table.
 This statement also allows database users to add and remove various SQL constraints on the existing tables.
 Any user can also change the name of the table using this statement.
-```
 
 ALTER TABLE ADD Column
 ```
