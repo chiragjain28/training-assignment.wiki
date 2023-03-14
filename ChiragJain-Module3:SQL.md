@@ -337,6 +337,7 @@ SELECT SUM(id) FROM emp;
 * LEFT JOIN
 * RIGHT JOIN
 * FULL JOIN
+![image](https://user-images.githubusercontent.com/103531814/224965380-678e8eca-cb8a-4517-bec7-da3b16758a4f.png)
 
 **INNER JOIN**
 The INNER JOIN keyword selects all rows from both the tables as long as the condition is satisfied.
@@ -442,3 +443,28 @@ A candidate key is a column or a combination of columns that can be used to uniq
 **Artificial Key**
 An artificial key is a column or a combination of columns that can be used to uniquely identify each row in a table. It can contain NULL values, and it can be used to create primary keys and unique keys.
 
+## **Normalization**
+
+* Normalization is the process of organizing data in a relational database to reduce redundancy and dependency.
+* It is a technique used to eliminate data anomalies and improve database efficiency.
+* Normalization helps to ensure data consistency and integrity in a database, as well as improving database performance and reducing storage requirements.
+* However, excessive normalization can lead to increased complexity and decreased performance, so it is important to
+* find the right balance between normalization and denormalization for each specific use case.
+* There are several levels of normalization, with each level having a set of rules that define the requirements for a table to be considered normalized.
+* The most commonly used levels of normalization are:
+
+**First Normal Form (1NF):**
+A table is in 1NF if it has a primary key and every column contains atomic (indivisible) values.
+This eliminates repeating groups of data in a single row and ensures that every row has a unique identifier.
+
+**Second Normal Form (2NF):**
+A table is in 2NF if it is in 1NF and every non-key column is fully dependent on the primary key.
+This eliminates partial dependencies in a table, where a non-key column depends on only a part of the primary key.
+
+**Third Normal Form (3NF):**
+A table is in 3NF if it is in 2NF and every non-key column is independent of each other.
+This eliminates transitive dependencies in a table, where a non-key column depends on another non-key column, rather than on the primary key.
+
+**Boyce-Codd Normal Form (BCNF):**
+A table is in BCNF if it is in 3NF and for every functional dependency A -> B, A is a super key.
+This eliminates certain types of data anomalies that can occur in 3NF tables where a non-key attribute determines another non-key attribute.
