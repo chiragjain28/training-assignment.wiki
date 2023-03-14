@@ -43,3 +43,39 @@ Here, the clients make requests through a graphical user interface (GUI), and th
 5. Date and Time Datatype : The details are given in below table. 
 ![image](https://user-images.githubusercontent.com/103531814/224924544-6fea2931-a2a2-46f7-9b77-c6d33fcc09c8.png)
 
+## SQL DATABASE
+
+For storing data in tables, first we need to create database
+
+**To create database:**
+```
+CREATE DATABASE Database_Name;  
+```
+
+**List database**
+To check names of database in our device:
+
+```
+SHOW DATABASE;
+```
+**Replace database**
+
+If you want to replace the existing oldDB database, then you have to type the following SQL query:
+
+```
+CREATE OR REPLACE DATABASE oldDB ;  
+```
+
+**Drop Table**
+SQL Drop Database statement deletes the existing database permanently from the database system. This statement deletes all the views and tables if stored in the database,
+```
+DROP DATABASE Student
+```
+
+**Rename Database in MySQL**
+
+Rename Database in SQL is used to change the name of the existing database
+```
+RENAME DATABASE old_database_name TO new_database_name;
+```
+
