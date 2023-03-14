@@ -279,8 +279,8 @@ SELECT column_Name1, aggregate_function_name(column_Name)
 FROM table_name 
 GROUP BY column_Name1 
 HAVING condition;  
-Order By Clause
 ```
+**Order By Clause**
 Order by clause is used to order table in an order according to specific column name in ascending or descending order If we are not writing anything with order by then it is considered to be asc.
 ```
 SELECT * FROM table_name ORDER BY column_name; 
