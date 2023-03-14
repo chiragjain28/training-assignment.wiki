@@ -452,6 +452,7 @@ An artificial key is a column or a combination of columns that can be used to un
 * find the right balance between normalization and denormalization for each specific use case.
 * There are several levels of normalization, with each level having a set of rules that define the requirements for a table to be considered normalized.
 * The most commonly used levels of normalization are:
+![image](https://user-images.githubusercontent.com/103531814/224967266-0bef6cd1-9835-4c69-88b6-607076acf4c9.png)
 
 **First Normal Form (1NF):**
 A table is in 1NF if it has a primary key and every column contains atomic (indivisible) values.
@@ -468,3 +469,6 @@ This eliminates transitive dependencies in a table, where a non-key column depen
 **Boyce-Codd Normal Form (BCNF):**
 A table is in BCNF if it is in 3NF and for every functional dependency A -> B, A is a super key.
 This eliminates certain types of data anomalies that can occur in 3NF tables where a non-key attribute determines another non-key attribute.
+
+## Important Operator
+![image](https://user-images.githubusercontent.com/103531814/224968510-a8f3ff9e-0e5b-43ff-9b49-42ce2833860f.png)
