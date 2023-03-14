@@ -69,8 +69,9 @@ CREATE OR REPLACE DATABASE oldDB ;
 **Drop Table**
 SQL Drop Database statement deletes the existing database permanently from the database system. This statement deletes all the views and tables if stored in the database,
 ```
-DROP DATABASE Student
+DROP DATABASE [IF EXISTS] Student
 ```
+[IF EXISTS] prevents an error if the database doesn't exist.
 
 **Rename Database in MySQL**
 
@@ -78,4 +79,147 @@ Rename Database in SQL is used to change the name of the existing database
 ```
 RENAME DATABASE old_database_name TO new_database_name;
 ```
+## Tables Commands
 
+**Creating tables**
+To create a table
+```
+CREATE TABLE STUDENTS (  
+ID INT NOT NULL,  
+NAME VARCHAR (20) NOT NULL,  
+AGE INT NOT NULL,  
+ADDRESS CHAR (25),  
+PRIMARY KEY (ID)  
+); 
+```
+
+**Dropping table**
+It will delete entire table
+```
+DROP TABLE "table_name"; 
+``` 
+
+**Delete table**
+It is used to delete a particular row from table by given specific condition.
+
+```
+DELETE FROM table_name [WHERE condition]; 
+```
+ 
+**TRUNCATE table**
+It is used to delete all the rows from the table.
+
+```
+TRUNCATE TABLE tableName;  
+```
+
+**Rename table**
+
+The RENAME and ALTER helps us to rename the table_names
+RENAME statement
+```
+RENAME old_table _name To new_table_name ; 
+```
+OR
+```
+ALTER TABLE old_table_name RENAME TO new_table_name; 
+```
+     
+INSERT Command
+
+SQL INSERT statement is a SQL query.
+It is used to insert a single or a multiple records in a table.
+There are two ways to insert data in a table:
+
+```
+INSERT INTO table_name  
+VALUES (value1, value2, value3....);
+```
+OR
+```
+INSERT INTO table_name (column1, column2, column3....)  
+VALUES (value1, value2, value3.....); 
+``` 
+**UPDATE ROW**
+SQL UPDATE statement is used to change the data of the records held by tables.
+Which rows is to be update, it is decided by a condition.
+To specify condition, we use WHERE clause.
+
+```
+UPDATE table_name SET [column_name1= value1,... column_nameN = valueN] [WHERE condition]
+```  
+
+**DELETE ROW**
+The SQL DELETE statement is used to delete rows from a table.
+Generally DELETE statement removes one or more records from a table.
+
+```
+DELETE FROM table_name [WHERE condition];  
+```
+
+**ALTER Table**
+The ALTER TABLE statement in SQL allows you to add, modify, and delete columns of an existing table.
+This statement also allows database users to add and remove various SQL constraints on the existing tables.
+Any user can also change the name of the table using this statement.
+```
+
+ALTER TABLE ADD Column
+```
+ALTER TABLE table_name ADD column_name column-definition; 
+```
+ 
+ALTER TABLE TO CHANGE DEFINATION OF COLUMN
+```
+ALTER TABLE table_name MODIFY existing_column_name new_column_definition; 
+```
+ 
+ALTER TABLE TO DROP PARTICULAR COLUMN
+```
+ALTER TABLE table_name DROP Column column_name; 
+```
+
+**Copy table**
+
+SELECT INTO statement in Structured Query Language copies the content from one existing table into the new table.
+SQL creates the new table by using the structure of the existing table.
+```
+SELECT * INTO New_table_name FROM old_table_name; 
+``` 
+OR
+```
+SELECT * INTO New_table_name FROM old_table_name WHERE [ condition ] ;
+```
+
+## Temporary tables
+MySQL has a feature to create a special table called a Temporary Table that allows us to keep temporary data. We can reuse this table several times in a particular session. This table is visible and accessible only for the current session. MySQL deletes this table automatically as long as the current session is closed or the user terminates the connection.
+* Temporary tables can be created at run-time
+* And can do all kinds of operations that a normal table can do.
+* These temporary tables are created inside tempdb database.
+
+```
+CREATE TEMPORARY TABLE table_name (  
+   column_1, column_2, ..., table_constraints  
+);  
+```
+Create Temporary Table From existing table
+```
+CREATE TEMPORARY TABLE temporary_table_name 
+SELECT * FROM original_table_name;
+```
+Drop temporary Table.
+```
+DROP TEMPORARY TABLE table_name; 
+```
+## Views
+
+* A view is a database object that has no values. Its contents are based on the base table.It contains rows and columns similar to the real table. 
+* In MySQL, the View is a virtual table created by a query by joining one or more tables. 
+* It is operated similarly to the base table but does not contain any data of its own. 
+* The View and table have one main difference that the views are definitions built on top of other tables (or views). If any changes occur in the underlying table, the same changes reflected in the View also.
+```
+  CREATE [OR REPLACE] VIEW view_name AS    
+  SELECT columns    
+  FROM tables    
+  [WHERE conditions];
+``` 
+**OR REPLACE**: It is optional. It is used when a VIEW already exists. If you do not specify this clause and the VIEW already exists, the CREATE VIEW statement will return an error.
