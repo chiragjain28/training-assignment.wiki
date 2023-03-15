@@ -465,3 +465,42 @@ This eliminates certain types of data anomalies that can occur in 3NF tables whe
 
 ## Important Operator
 ![image](https://user-images.githubusercontent.com/103531814/224968510-a8f3ff9e-0e5b-43ff-9b49-42ce2833860f.png)
+
+## LOCKS
+
+* A lock is a mechanism associated with a table used to restrict the unauthorized access of the data in a table.
+* MySQL allows a client session to acquire a table lock explicitly to cooperate with other sessions to access the table's data.
+* MySQL also allows table locking to prevent it from unauthorized modification into the same table during a specific period.
+* A session in MySQL can acquire or release locks on the table only for itself.
+* Therefore, one session cannot acquire or release table locks for other sessions.
+* It is to note that we must have a TABLE LOCK and SELECT privileges for table locking.
+* Table Locking in MySQL is mainly used to solve concurrency problems.
+* It will be used while running a transaction,
+* i.e., first read a value from a table (database) and then write it into the table (database).
+
+### READ LOCK
+This lock allows a user to only read the data from a table.
+
+### WRITE LOCK
+This lock allows a user to do both reading and writing into a table.
+
+We have specified the table name on which we want to acquire a lock after the LOCK TABLES keywords. We can specify the lock type, either READ or WRITE.
+```
+LOCK TABLES table_name [READ | WRITE];
+```
+ 
+We can also lock more than one table in SQL by using a list of comma-separated table's names with lock types. See the below syntax:
+
+```
+LOCK TABLES tab_name1 [READ | WRITE], tab_name2 [READ | WRITE],...... ;
+```
+ 
+To perform better concurrency along with isolation we use different modes of locks-
+
+### Shared Locks
+Shared mode: Denoted by lock-S(Q) transaction can perform read operation, any other transaction can also obtain same lock on same data item at same time.
+
+### Exclusive Locks
+Exclusive mode: Denoted by lock-X(Q) , transaction can perform both read/write operations any other transaction can not obtain either shared/exclusive mode lock
+
+Here we have some set of rules that can help us to use locking system efficiently and help us to work concurrently
