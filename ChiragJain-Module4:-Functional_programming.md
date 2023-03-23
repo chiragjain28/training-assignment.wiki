@@ -26,7 +26,6 @@ Haskell, JavaScript, Python, Scala, Erlang, Lisp, ML, Clojure, OCaml, Common Lis
 * The ability of functional programming languages to treat functions as values and pass them to functions as parameters make the code more readable and easily understandable.
 * Testing and debugging is easier. Since pure functions take only arguments and produce output, they don’t produce any changes don’t take input or produce some hidden output. They use immutable values, so it becomes easier to check some problems in programs written uses pure functions.
 * It is used to implement concurrency/parallelism because pure functions don’t change variables or any other data outside of it.
-* It adopts lazy evaluation which avoids repeated evaluation because the value is evaluated and stored only when it is needed.
 
 **Disadvantages:**  
 
