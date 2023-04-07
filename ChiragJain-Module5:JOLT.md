@@ -53,18 +53,20 @@ JOLT specifications are created using a simple syntax that consists of a series 
 ### shift
 Used to change the structure of a JSON, keeping the values contained in that same JSON.
 
+Its use consists in navigating the JSON structure to the field or object that we want to get its value and then informing us where this value should be placed in the new JSON that we want.
+
 Example -
 
 **Input**
 ```
 { 
   "client": { 
-    "name": "Sample Client", 
-    "email": "sample-client@email.com", 
+    "name": "Chirag Jain", 
+    "email": "cjain@email.com", 
     "ssn": "123.456.789.10", 
     "birthDate": "02/15/1985", 
     "address": "Sample Client street, 123",
-    "country": "United States",
+    "country": "india",
     "number": "8888-8888"
   } 
 }
@@ -94,11 +96,11 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
 ```
 {
   "customer" : {
-    "fullName" : "Sample Client",
+    "fullName" : "Chirag Jain",
     "birthDate" : "02/15/1985",
     "address" : {
       "street" : "Sample Client street, 123",
-      "country" : "United States"
+      "country" : "india"
     },
     "phoneNumber" : "8888-8888",
     "mobileNumber" : "8888-8888"
@@ -109,6 +111,8 @@ Through the "." (dot) notation, we are able to define levels in the new JSON tha
 ### default
 
 It is used to add new fields or objects in a JSON if they don't already exist.
+Its use consists in navigating the JSON structure to the desired level and inserting the field or object with its respective value.
+ Note : In case the field declared in the transformation already exists in the input JSON, the transformation will have no effect.
 
 Example -
 
@@ -150,6 +154,7 @@ output:
 
 ### remove
 Used to remove fields or objects from a JSON.
+Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
 
 Example -
 
@@ -226,6 +231,8 @@ Example -
 ### cardinality
 Used to transform simple fields and objects into lists of objects and vice-versa.
 
+Note : When we transform a list of objects to a simple field or object, only the first element of the list will be considered.
+
 Example -
 
 **Input**
@@ -271,7 +278,7 @@ Example -
 ```
 {
   "student": {
-    "name": "sanskar soni",
+    "name": "Chirag",
     "scores": [
       1,
       2,
@@ -299,7 +306,7 @@ Example -
 ```
 {
   "student" : {
-    "name" : "SANSKAR SONI",
+    "name" : "CHIRAG",
     "scores" : [ 1, 2, 3, 4 ],
     "maxScore" : 4
   }
@@ -315,7 +322,7 @@ Example -
 ```
 {
   "student": {
-    "name": "sanskar soni",
+    "name": "chirag jain",
     "scores": [
       1,
       2,
@@ -343,9 +350,421 @@ Example -
 ```
 {
   "student" : {
-    "name" : "sanskar soni`",
+    "name" : "chirag jain",
     "scores" : [ 1, 2, 3, 4 ],
     "maxScore" : 4
   }
 }
+```
+# Wildcards in JOLT
+
+## &
+
+It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation. This wildcard is based on the navigation made during the transformation.
+
+Usage: RHS
+Operation: shift
+
+Example:
+
+Input:
+
+```
+{
+  "name": "Client Example",
+  "email": "[client-example@email.com](mailto:client-example@email.com)"
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "name": "client.&",
+      "email": "client.&"
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "client": {
+    "name": "Client Example",
+    "email": "[client-example@email.com](mailto:client-example@email.com)"
+  }
+}
+```
+
+## * (asterisk)
+
+References all fields and objects in a JSON without having to make their names explicit in the transformation.
+
+Usage: LHS
+Operations: shift, remove, cardinality, modify-default-beta e modify-overwrite-beta
+
+Example:
+
+Input:
+
+```
+{
+  "name": "Customer Example",
+  "email": "[cliente-exemplo@email.com](mailto:cliente-exemplo@email.com)",
+  "document": "1234567890",
+  "birthDate": "10/31/1990",
+  "address": "Customer Example Street"
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": "customer.&",
+      "document": "customer.ssn"
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "[client-example@email.com](mailto:client-example@email.com)",
+    "document": "1234567890",
+    "birthDate": "10/31/1990",
+    "address": "Customer Example Street"
+  }
+}
+```
+
+
+## @
+
+References the value of a field or object contained in the input JSON, but has different effects depending on its usage.
+
+Usage: LHS e RHS
+Operations: shift (LHS e RHS), modify-default-beta (RHS) e modify-overwrite-beta (RHS).
+
+Example:
+
+Input:
+
+```
+{
+  "key": "code",
+  "value": "123-ABC"
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "product": {
+    "code": "123-ABC"
+  }
+}
+```
+
+
+## $
+
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+
+Usage: LHS
+Operations: shift
+
+Example:
+
+Input:
+
+```
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "category": "CATEG-1",
+    "weight": 25
+  }
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": {
+          "$": "product[]"
+        }
+      }
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "product": [
+    "name",
+    "value",
+    "category",
+    "weight"
+  ]
+}
+```
+
+
+## #
+
+If used in LHS, it has the function of entering values manually in the output JSON.
+
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+
+Usage: LHS e RHS
+Operations: shift
+
+Example:
+
+Input:
+
+```
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "weight": 25
+  }
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": "product.&",
+        "#DEFAULT-CATEGORY": "product.category"
+      }
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "category": "CATEG-1",
+    "weight": 25
+  }
+}
+```
+
+
+## | (pipe)
+
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+Usage: LHS
+Operations: shift
+
+Example:
+
+Input:
+
+```
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "[customer-example@email.com](mailto:customer-example@email.com)"
+  }
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "fullName|customerName": "customer.nome",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "[customer-example@email.com](mailto:customer-example@email.com)"
+  }
+}
+```
+
+# Different Functions
+
+String  
+toLower, toUpper, concat, join, split, substring, trim, leftPad e rightPad
+
+Number  
+min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
+
+Type      
+toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
+
+List  
+firstElement, lastElement, elementAt, toList, sort
+
+# Map to list
+
+Input:
+```
+{
+  "ratings": {
+    "primary": 5,
+    "quality": 4,
+    "design": 5
+  }
+}
+```
+
+Spec:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "ratings": {
+        "*": {
+          // #2 means go three levels up the tree (count from 0),
+          //  and ask the "ratings" node, how many of it's
+          //  children have been matched.
+          //
+          // This allows us to put the Name and the Value into
+          //  the same object in the Ratings array.
+          "$": "Ratings[#2].Name",
+          "@": "Ratings[#2].Value"
+        }
+      }
+    }
+  }
+]
+```
+
+Ouput:
+```
+{
+  "Ratings" : [ {
+    "Name" : "primary",
+    "Value" : 5
+  }, {
+    "Name" : "quality",
+    "Value" : 4
+  }, {
+    "Name" : "design",
+    "Value" : 5
+  } ]
+}
+
+```
+
+# List to Map
+
+Input:
+
+```
+{
+  "Photos": [
+    {
+      "Id": "327703",
+      "Caption": "TEST>> photo 1",
+      "Url": "http://bob.com/0001/327703/photo.jpg"
+    },
+    {
+      "Id": "327704",
+      "Caption": "TEST>> photo 2",
+      "Url": "http://bob.com/0001/327704/photo.jpg"
+    }
+  ]
+}
+````
+
+Spec:
+
+```
+  [
+    // Flatten an array of photo objects into a prefixed
+    //  soup of properties.
+    {
+      "operation": "shift",
+      "spec": {
+        "Photos": {
+          "*": {
+            "Id": "photo-&1-id",
+            "Caption": "photo-&1-caption",
+            "Url": "photo-&1-url"
+          }
+        }
+      }
+    }
+  ]
+```
+
+Output:
+
+```
+{
+  "photo-0-id" : "327703",
+  "photo-0-caption" : "TEST>> photo 1",
+  "photo-0-url" : "http://bob.com/0001/327703/photo.jpg",
+  "photo-1-id" : "327704",
+  "photo-1-caption" : "TEST>> photo 2",
+  "photo-1-url" : "http://bob.com/0001/327704/photo.jpg"
+}
+
 ```
