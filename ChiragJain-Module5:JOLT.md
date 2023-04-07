@@ -356,9 +356,9 @@ Example -
   }
 }
 ```
-# Wildcards in JOLT
+## Wildcards in JOLT
 
-## &
+### &
 
 It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation. This wildcard is based on the navigation made during the transformation.
 
@@ -401,7 +401,7 @@ Output:
 }
 ```
 
-## * (asterisk)
+### * (asterisk)
 
 References all fields and objects in a JSON without having to make their names explicit in the transformation.
 
@@ -451,7 +451,7 @@ Output:
 ```
 
 
-## @
+### @
 
 References the value of a field or object contained in the input JSON, but has different effects depending on its usage.
 
@@ -493,7 +493,7 @@ Output:
 ```
 
 
-## $
+### $
 
 References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
@@ -546,7 +546,7 @@ Output:
 ```
 
 
-## #
+### #
 
 If used in LHS, it has the function of entering values manually in the output JSON.
 
@@ -599,7 +599,7 @@ Output:
 ```
 
 
-## | (pipe)
+### | (pipe)
 
 It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
 
@@ -646,21 +646,24 @@ Output:
 }
 ```
 
-# Different Functions
+## JOLT Functions
 
-String  
-toLower, toUpper, concat, join, split, substring, trim, leftPad e rightPad
+**String ** 
+![image](https://user-images.githubusercontent.com/103531814/230614740-3205be5a-af65-4071-bcb9-8a07bb8b616a.png)
 
-Number  
-min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
+**Number** 
+![image](https://user-images.githubusercontent.com/103531814/230614643-9a1f4afa-0d9d-4761-b9e0-570a47801ae6.png)
 
 Type      
-toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
+![image](https://user-images.githubusercontent.com/103531814/230614823-762c57a1-0d93-485e-a4b6-432a9f8e513c.png)
 
 List  
-firstElement, lastElement, elementAt, toList, sort
+![image](https://user-images.githubusercontent.com/103531814/230614872-4934d06b-461d-4df6-b62a-1a4ff9a7a076.png)
 
-# Map to list
+## Important Transformations
+
+### Map to list
+![image](https://user-images.githubusercontent.com/103531814/230615115-1f669746-6470-4d22-84f1-4c54a0925317.png)
 
 Input:
 ```
