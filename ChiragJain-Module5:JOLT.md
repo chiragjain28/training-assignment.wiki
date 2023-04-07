@@ -648,16 +648,16 @@ Output:
 
 ## JOLT Functions
 
-**String ** 
+**String**
 ![image](https://user-images.githubusercontent.com/103531814/230614740-3205be5a-af65-4071-bcb9-8a07bb8b616a.png)
 
-**Number** 
+**Number**
 ![image](https://user-images.githubusercontent.com/103531814/230614643-9a1f4afa-0d9d-4761-b9e0-570a47801ae6.png)
 
-Type      
+**Type**      
 ![image](https://user-images.githubusercontent.com/103531814/230614823-762c57a1-0d93-485e-a4b6-432a9f8e513c.png)
 
-List  
+**List**  
 ![image](https://user-images.githubusercontent.com/103531814/230614872-4934d06b-461d-4df6-b62a-1a4ff9a7a076.png)
 
 ## Important Transformations
