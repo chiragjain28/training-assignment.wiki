@@ -366,6 +366,13 @@ Example -
   }
 }
 ```
+
+**Four different cases-**
+```
+                              modify-default-beta     modify-overwrite-beta
+Field already exists          No effect               Field value gets changed
+Field doesn't exists          New field added         New field added 
+```
 ## Wildcards in JOLT
 
 ### &
