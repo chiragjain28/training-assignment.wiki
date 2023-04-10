@@ -32,6 +32,16 @@ JOLT specifications are created using a simple syntax that consists of a series 
 * No stable release.
 * It is difficult to write a spec for a complex JSON.
 
+## Alternatives to Jolt-
+### 1. jq
+command-line JSON processor jq is written in portable C, and it has zero runtime dependencies. You can download a single binary, scp it to a faraway machine of the same type, and expect it to work.
+
+### 2. JsonPath
+Extract data from JSON using XPATH like syntax. Written in Java.
+
+### 3. JsonSurfer
+Streaming JsonPath processor dedicated to processing big and complicated JSON data. Written in Java.
+
 ## Operations In JOLT
 
 **There are several types of operations in JOLT. They are:**
