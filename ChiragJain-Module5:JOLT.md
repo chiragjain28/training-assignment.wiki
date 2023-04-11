@@ -16,7 +16,7 @@
 
 ### JOLT Transformation
 
-The transformation process in JOLT involves creating a set of JSON specifications or rules, called JOLT specifications or JOLT chains, that describe how the input JSON should be transformed. These specifications define the operations that should be performed on the input JSON data, such as removing or renaming fields, changing the data types, or modifying the structure of the data.
+The transformation process in JOLT involves creating a set of JSON specifications or rules, called JOLT specifications or JOLT chains, that describe how the input JSON should be transformed. These specifications define the operations that should be performed on the input JSON data, such as removing fields , modifying the structure of the data.
 
 JOLT specifications are created using a simple syntax that consists of a series of key-value pairs. The keys in these pairs represent the input JSON fields, while the values represent the desired output fields or transformations. JOLT supports a variety of transformation operations, including shift, default, remove, and modify.
 
