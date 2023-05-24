@@ -667,19 +667,215 @@ Output:
 
 **String**
 
-![image](https://user-images.githubusercontent.com/103531814/230614740-3205be5a-af65-4071-bcb9-8a07bb8b616a.png)
+INPUT JSON
+
+```
+{
+  "STRING": {
+    "product": "Product A",
+    "company": "company a",
+    "value": "100",
+    "measureWithSpaces": "  10 meters "
+  }
+}
+
+```
+OUTPUT JSON
+
+```
+{
+  "STRING" : {
+    "product" : "product a",
+    "company" : "COMPANY A",
+    "value" : "AAA100",
+    "measureWithSpaces" : "  10 meters ",
+    "product_company" : "product a_COMPANY A",
+    "joinProductCompany" : "product a - COMPANY A",
+    "splitProductCompany" : [ "product a ", " COMPANY A" ],
+    "substringProduct" : "prod",
+    "measure" : "10 meters"
+  }
+}
+```
+
+JOLT SPEC
+
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "STRING": {
+        "product": "=toLower(@(1,product))",
+        "company": "=toUpper(@(1,company))",
+        "product_company": "=concat(@(1,product),'_',@(1,company))",
+        "joinProductCompany": "=join(' - ',@(1,product),@(1,company))",
+        "splitProductCompany": "=split('[-]',@(1,joinProductCompany))",
+        "substringProduct": "=substring(@(1,product),0,4)",
+        "value": "=leftPad(@(1,value),6,'A')",
+        "measure": "=trim(@(1,measureWithSpaces))"
+      }
+    }
+   }
+]
+```
 
 **Number**
 
-![image](https://user-images.githubusercontent.com/103531814/230614643-9a1f4afa-0d9d-4761-b9e0-570a47801ae6.png)
+INPUT JSON
+
+```
+{
+  "NUMBER": {
+    "array": [3,5,2,7,1],
+    "negativeValue": -100,
+    "positiveValue": 50
+  }
+}
+
+```
+OUTPUT JSON
+
+```
+{
+  "NUMBER" : {
+    "array" : [ 3, 5, 2, 7, 1 ],
+    "negativeValue" : -100,
+    "positiveValue" : 50,
+    "minArray" : 1,
+    "maxArray" : 7,
+    "absoluteValue" : 100,
+    "averageArray" : 3.6,
+    "sumArray" : 18,
+    "subtrArray" : 30,
+    "division" : 25.0,
+    "divisionRound" : 16.667
+  }
+}
+
+```
+
+JOLT SPEC
+
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "NUMBER": {
+        "minArray": "=min(@(1,array))",
+        "maxArray": "=max(@(1,array))",
+        "absoluteValue": "=abs(@(1,negativeValue))",
+        "averageArray": "=avg(@(1,array))",
+        "sumArray": "=intSum(@(1,array))",
+        "subtrArray": "=intSubtract(@(1,positiveValue), 20)",
+        "division": "=divide(@(1,positiveValue),2)",
+        "divisionRound": "=divideAndRound(3,@(1,positiveValue),3)"
+      }
+    }
+  }
+]
+```
 
 **Type** 
      
-![image](https://user-images.githubusercontent.com/103531814/230614823-762c57a1-0d93-485e-a4b6-432a9f8e513c.png)
+INPUT JSON
+
+```
+{
+  "TYPE": {
+    "value": 10.5,
+    "stringBoolean": "true",
+    "objectWithNull": {
+      "fielWithValue": "ABC",
+      "nullField": null
+    }
+  }
+}
+
+```
+OUTPUT JSON
+
+```
+{
+  "TYPE" : {
+    "value" : 10.5,
+    "stringBoolean" : 4,
+    "objectWithNull" : {
+      "fielWithValue" : "ABC"
+    },
+    "integerValue" : 10,
+    "booleano" : true,
+    "stringValue" : "10.5"
+  }
+}
+
+```
+
+JOLT SPEC
+
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "TYPE": {
+        "integerValue": "=toInteger(@(1,value))",
+        "booleano": "=toBoolean(@(1,stringBoolean))",
+        "stringValue": "=toString(@(1,value))",
+        "stringBoolean": "=size",
+        "objectWithNull": "=recursivelySquashNulls"
+      }
+    }
+  }
+]
+
+```
 
 **List**
-  
-![image](https://user-images.githubusercontent.com/103531814/230614872-4934d06b-461d-4df6-b62a-1a4ff9a7a076.png)
+
+INPUT JSON
+
+```
+{
+  "LIST": {
+    "array": ["c","t","m","a"],
+    "stringField": "123"
+  }
+}
+
+```
+OUTPUT JSON
+
+```
+{
+  "LIST" : {
+    "array" : [ "c", "t", "m", "a" ],
+    "stringField" : "123",
+    "arrayFirstItem" : "c",
+    "arrayLastItem" : "a",
+    "arrayElement" : "m",
+    "fieldToList" : [ "123" ],
+    "orderedArray" : [ "a", "c", "m", "t" ]
+  }
+}
+
+```
+
+JOLT SPEC
+
+```
+{
+  "LIST": {
+    "arrayFirstItem": "=firstElement(@(1,array))",
+    "arrayLastItem": "=lastElement(@(1,array))",
+    "arrayElement": "=elementAt(2,@(1,array))",
+    "fieldToList": "=toList(@(1,stringField))",
+    "orderedArray": "=sort(@(1,array))"
+  }
+}
+
+```
 
 ## Important Transformations
 
