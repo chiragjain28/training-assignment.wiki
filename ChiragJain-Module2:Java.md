@@ -596,7 +596,10 @@ The finally clause is optional. However, each try statement requires at least on
 If the try statement executes normally, without error. then also the finally block is executed.
 
 ### Exception Hierarchy
-download
+The java.lang.Throwable class is the root class of the Java Exception hierarchy inherited by two subclasses: Exception and Error.
+
+![image](https://github.com/chiragjain28/training-assignment/assets/103531814/67f40911-b761-4733-bdac-0a882c300502)
+
 
 ### Creating a custom Exception
 Exception defines four constructors.
